@@ -56,6 +56,7 @@ const CATEGORIES = [
   { slug: 'tcm-theory', name: '中醫理論新讀', desc: '臟腑、氣血、經絡等中醫理論，放到現代生理與病理的脈絡裡重新理解。' },
   { slug: 'classics', name: '經典夜讀', desc: '中醫典籍的讀書心得，連結臨床上的觀察與思考。' },
   { slug: 'clinic-notes', name: '診間筆記', desc: '用藥安全、針灸與中西醫合療的臨床實務，以及看診時的觀察。' },
+  { slug: 'palliative-care', name: '安寧緩和', desc: '生命末期的照護與陪伴：安寧緩和醫療裡的中西醫共照，以及照顧者與家屬的支持。' },
   { slug: 'translational', name: '轉譯研究工作坊', desc: '從實驗室到病床：生物醫學與中醫藥轉譯研究的設計、工具與經驗。' },
   { slug: 'books-podcasts', name: '書單與 Podcast', desc: '值得推薦的醫學書籍與 Podcast。' },
   { slug: 'beyond-white-coat', name: '白袍之外', desc: '醫療行政、中醫教育與行醫路上的雜想。' },
