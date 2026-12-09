@@ -574,6 +574,9 @@ const posts = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.md')).map(f => 
   return {
     slug, file, html, toc,
     title: fm.title || slug,
+    // 選填：只給 <title>／og:title／twitter:title 用的長版標題（SEO）。
+    // 不填就沿用 title，頁面 h1、首頁卡片、麵包屑、RSS 一律仍用 title。
+    seoTitle: fm.seoTitle || '',
     author: fm.author || '魏孟鈞',
     authorName: (fm.author || '魏孟鈞').split(/\s*[\/／]\s*/)[0],
     authorAffil: (fm.author || '').split(/\s*[\/／]\s*/).slice(1).join(' · '),
@@ -777,7 +780,7 @@ ${subscribeForm({ id: 'post', heading: '訂閱新文章通知' })}
   // 臉書、LINE 的分享預覽不支援 SVG，SVG 主圖改用站台 banner
   const ogImage = `${SITE_URL}/img/${p.hero && !p.hero.endsWith('.svg') ? p.hero : heroImg}`;
   fs.writeFileSync(path.join(dir, 'index.html'), layout({
-    title: `${p.title} — ${SITE.name}`,
+    title: `${p.seoTitle || p.title} — ${SITE.name}`,
     desc: p.summary || SITE.desc,
     canonical: url,
     body, bodyClass: 'is-post', currentCat: p.category,
